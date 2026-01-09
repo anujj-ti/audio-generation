@@ -8,7 +8,7 @@ implementations.
 import logging
 from collections.abc import Callable
 from functools import wraps
-from typing import Any, TypeVar
+from typing import Any, Optional, TypeVar
 
 from tenacity import (
     before_sleep_log,
@@ -26,7 +26,7 @@ def tts_retry(
     max_attempts: int = 3,
     min_wait: float = 1.0,
     max_wait: float = 60.0,
-    logger: logging.Logger | None = None,
+    logger: Optional[logging.Logger] = None,
 ) -> Callable[[F], F]:
     """
     Retry decorator for TTS operations.

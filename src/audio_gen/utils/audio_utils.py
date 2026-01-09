@@ -9,6 +9,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+from typing import Optional
 
 import librosa
 
@@ -128,7 +129,7 @@ def generate_silence(
 
 
 def extract_audio_segment(
-    input_path: str, output_path: str, start_time: float, end_time: float | None = None
+    input_path: str, output_path: str, start_time: float, end_time: Optional[float] = None
 ) -> None:
     """
     Extract a segment of audio using ffmpeg.
@@ -302,7 +303,7 @@ def insert_silences_at_timestamps(
     input_path: str,
     output_path: str,
     break_mappings: list[dict[str, float]],
-    trailing_silence_duration: float | None = None,
+    trailing_silence_duration: Optional[float] = None,
 ) -> None:
     """
     Insert multiple silences into an audio file at specified timestamps.
@@ -428,7 +429,7 @@ def _create_segments_with_silences(
     input_path: str,
     temp_dir: str,
     sorted_mappings: list[dict[str, float]],
-    trailing_silence_duration: float | None = None,
+    trailing_silence_duration: Optional[float] = None,
     sample_rate: int = DEFAULT_SAMPLE_RATE,
 ) -> list[str]:
     """
@@ -495,7 +496,7 @@ def _verify_silence_insertion(
     input_path: str,
     output_path: str,
     sorted_mappings: list[dict[str, float]],
-    trailing_silence_duration: float | None = None,
+    trailing_silence_duration: Optional[float] = None,
 ) -> None:
     """
     Verify that the silence insertion was successful.

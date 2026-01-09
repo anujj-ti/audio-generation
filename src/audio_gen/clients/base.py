@@ -7,6 +7,7 @@ This module defines the interface that all TTS client implementations must follo
 import logging
 import re
 from abc import ABC, abstractmethod
+from typing import Optional
 
 import librosa
 
@@ -24,8 +25,8 @@ class BaseTTSClient(ABC):
 
     def __init__(
         self,
-        api_key: str | None = None,
-        logger: logging.Logger | None = None,
+        api_key: Optional[str] = None,
+        logger: Optional[logging.Logger] = None,
     ):
         """
         Initialize the TTS client.
@@ -40,7 +41,7 @@ class BaseTTSClient(ABC):
         self.logger = logger or self._setup_default_logger()
 
     @abstractmethod
-    def generate_speech(self, text: str, output_dir: str, file_name: str) -> str | None:
+    def generate_speech(self, text: str, output_dir: str, file_name: str) -> Optional[str]:
         """
         Generate speech for the given text and save to the specified output path.
 

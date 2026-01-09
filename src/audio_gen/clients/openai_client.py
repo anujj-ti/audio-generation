@@ -6,7 +6,7 @@ This module provides the OpenAI implementation of the BaseTTSClient interface.
 
 import logging
 import os
-from typing import Any
+from typing import Any, Optional
 
 from openai import OpenAI
 
@@ -30,10 +30,10 @@ class OpenAIClient(BaseTTSClient):
 
     def __init__(
         self,
-        api_key: str | None = None,
-        voice: str | None = None,
-        model: str | None = None,
-        logger: logging.Logger | None = None,
+        api_key: Optional[str] = None,
+        voice: Optional[str] = None,
+        model: Optional[str] = None,
+        logger: Optional[logging.Logger] = None,
         **kwargs: Any,
     ):
         """

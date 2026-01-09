@@ -253,7 +253,7 @@ def _refine_timestamps_with_silence_detection(
     # Log summary
     total_llm_adjustments = sum(
         abs(refined.timestamp - original.timestamp)
-        for refined, original in zip(refined_mappings, initial_mappings, strict=True)
+        for refined, original in zip(refined_mappings, initial_mappings)
     )
     avg_llm_adjustment = (
         total_llm_adjustments / len(initial_mappings) if initial_mappings else 0
@@ -592,7 +592,7 @@ def _find_silence_regions(
     silence_ends = np.where(silence_diff == -1)[0]
 
     regions = []
-    for start_idx, end_idx in zip(silence_starts, silence_ends, strict=True):
+    for start_idx, end_idx in zip(silence_starts, silence_ends):
         # Ensure valid indices
         valid_start_idx = min(start_idx.item(), len(times) - 1)
         valid_end_idx = min(end_idx.item() - 1, len(times) - 1)

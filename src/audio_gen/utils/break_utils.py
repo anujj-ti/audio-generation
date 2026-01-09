@@ -7,7 +7,7 @@ in text input for TTS systems.
 
 import json
 import re
-from typing import Any
+from typing import Any, Optional
 
 from .logger_config import get_module_logger
 
@@ -184,7 +184,7 @@ def extract_break_info(text: str, tts_provider: str) -> dict[str, Any]:
         raise BreakProcessingError(f"Failed to extract break info: {e}") from e
 
 
-def strip_trailing_breaks(text: str) -> tuple[str, float | None]:
+def strip_trailing_breaks(text: str) -> tuple[str, Optional[float]]:
     """
     Strip any trailing break tags from the text.
 
@@ -206,7 +206,7 @@ def strip_trailing_breaks(text: str) -> tuple[str, float | None]:
     try:
         # Remove any trailing whitespace first
         text = text.rstrip()
-        trailing_break_duration: float | None = None
+        trailing_break_duration: Optional[float] = None
 
         # Keep removing trailing break tags until there are none left
         while True:

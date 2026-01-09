@@ -6,7 +6,7 @@ This module provides the ElevenLabs implementation of the BaseTTSClient interfac
 
 import logging
 import os
-from typing import Any
+from typing import Any, Optional
 
 from elevenlabs import ElevenLabs, VoiceSettings
 
@@ -32,10 +32,10 @@ class ElevenLabsClient(BaseTTSClient):
 
     def __init__(
         self,
-        api_key: str | None = None,
-        voice_id: str | None = None,
-        model_id: str | None = None,
-        logger: logging.Logger | None = None,
+        api_key: Optional[str] = None,
+        voice_id: Optional[str] = None,
+        model_id: Optional[str] = None,
+        logger: Optional[logging.Logger] = None,
         **kwargs: Any,
     ):
         """

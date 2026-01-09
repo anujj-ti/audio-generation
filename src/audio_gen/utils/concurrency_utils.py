@@ -2,7 +2,7 @@
 
 import functools
 import threading
-from typing import Callable, TypeVar
+from typing import Any, Callable, TypeVar
 
 F = TypeVar("F", bound=Callable[..., object])
 
@@ -20,7 +20,7 @@ def concurrency_slots(slots: int, lock_name: str) -> Callable[[F], F]:
 
     def decorator(func: F) -> F:
         @functools.wraps(func)
-        def wrapper(*args, **kwargs):
+        def wrapper(*args: Any, **kwargs: Any) -> Any:
             with semaphore:
                 return func(*args, **kwargs)
         return wrapper  # type: ignore

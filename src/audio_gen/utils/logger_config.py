@@ -9,7 +9,7 @@ import inspect
 import logging
 import sys
 from pathlib import Path
-from typing import ClassVar
+from typing import ClassVar, Optional, Union
 
 # Common logger name for all audio-gen modules
 LOGGER_NAME = "audio_gen"
@@ -81,7 +81,7 @@ class ColoredFormatter(logging.Formatter):
         return formatter.format(record)
 
 
-def get_logger(module_name: str | None = None) -> logging.Logger:
+def get_logger(module_name: Optional[str] = None) -> logging.Logger:
     """
     Get a configured logger for the audio-gen package.
 
@@ -122,7 +122,7 @@ def _configure_logger(logger: logging.Logger) -> None:
     logger.propagate = False
 
 
-def set_log_level(level: int | str) -> None:
+def set_log_level(level: Union[int, str]) -> None:
     """
     Set the log level for all audio-gen loggers.
 

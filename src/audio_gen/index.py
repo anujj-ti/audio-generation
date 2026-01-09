@@ -4,6 +4,7 @@ import logging
 import os
 import subprocess
 from dataclasses import dataclass
+from typing import Optional
 
 from dotenv import load_dotenv
 
@@ -54,7 +55,7 @@ class AudioConfig:
     output_dir: str
     file_name: str
     tts_provider: str
-    voice_id: str | None = None
+    voice_id: Optional[str] = None
 
 
 def check_dependencies() -> dict[str, bool]:
@@ -78,7 +79,7 @@ def check_dependencies() -> dict[str, bool]:
     return results
 
 
-def _generate_tts_audio(config: AudioConfig, logger: logging.Logger) -> str | None:
+def _generate_tts_audio(config: AudioConfig, logger: logging.Logger) -> Optional[str]:
     """Generate TTS audio using the specified provider via factory.
 
     Args:
@@ -174,7 +175,7 @@ def run_pipeline(
     output_dir: str,
     file_name: str,
     tts_provider: str,
-    voice_id: str | None = None,
+    voice_id: Optional[str] = None,
 ) -> None:
     """
     Run the full audio generation pipeline, including TTS.

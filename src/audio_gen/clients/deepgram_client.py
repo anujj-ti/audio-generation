@@ -7,7 +7,7 @@ Note: Deepgram is used for transcription only, not for speech generation.
 
 import logging
 import os
-from typing import Any
+from typing import Any, Optional
 
 from deepgram import DeepgramClient as DeepgramSDKClient
 
@@ -31,9 +31,9 @@ class DeepgramClient(BaseTTSClient):
 
     def __init__(
         self,
-        api_key: str | None = None,
-        model: str | None = None,
-        logger: logging.Logger | None = None,
+        api_key: Optional[str] = None,
+        model: Optional[str] = None,
+        logger: Optional[logging.Logger] = None,
         **kwargs: Any,
     ):
         """
@@ -62,7 +62,7 @@ class DeepgramClient(BaseTTSClient):
         # Initialize Deepgram client
         self.deepgram_client = DeepgramSDKClient(api_key=self.api_key)
 
-    def generate_speech(self, text: str, output_dir: str, file_name: str) -> str | None:
+    def generate_speech(self, text: str, output_dir: str, file_name: str) -> Optional[str]:
         """
         Generate speech for the given text.
 

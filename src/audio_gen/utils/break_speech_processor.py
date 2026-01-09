@@ -8,6 +8,7 @@ users to choose different TTS and transcription providers independently.
 
 import json
 import os
+from typing import Optional
 
 from audio_gen.clients.base import BaseTTSClient
 from audio_gen.clients.factory import TTSClientFactory
@@ -28,7 +29,7 @@ from audio_gen.utils.logger_config import get_module_logger
 # If set to a provider name (e.g., "deepgram"), uses that for final transcription
 # Note: Deepgram provides the most accurate transcription for educational content,
 # with superior word coverage and silence detection compared to other providers.
-FINAL_TRANSCRIPTION_PROVIDER: str | None = "deepgram"  # Changed from "elevenlabs" to "deepgram"
+FINAL_TRANSCRIPTION_PROVIDER: Optional[str] = "deepgram"  # Changed from "elevenlabs" to "deepgram"
 
 
 class BreakSpeechProcessor:
@@ -54,7 +55,7 @@ class BreakSpeechProcessor:
         self.logger = get_module_logger()
 
         # Initialize final transcription provider if configured
-        self.final_transcription_provider: BaseTTSClient | None = None
+        self.final_transcription_provider: Optional[BaseTTSClient] = None
         if FINAL_TRANSCRIPTION_PROVIDER:
             try:
                 self.final_transcription_provider = TTSClientFactory.create_client(

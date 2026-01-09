@@ -9,7 +9,7 @@ import logging
 import os
 import subprocess
 import wave
-from typing import Any, cast
+from typing import Any, Optional, cast
 
 from google import genai
 from google.genai import types
@@ -38,11 +38,11 @@ class GeminiClient(BaseTTSClient):
 
     def __init__(
         self,
-        api_key: str | None = None,
-        voice_name: str | None = None,
-        model: str | None = None,
-        analysis_model: str | None = None,
-        logger: logging.Logger | None = None,
+        api_key: Optional[str] = None,
+        voice_name: Optional[str] = None,
+        model: Optional[str] = None,
+        analysis_model: Optional[str] = None,
+        logger: Optional[logging.Logger] = None,
         **kwargs: Any,
     ):
         """
