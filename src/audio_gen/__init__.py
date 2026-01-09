@@ -8,7 +8,7 @@ High-level API:
     from audio_gen import run_pipeline, AudioConfig
 
 Processors:
-    from audio_gen.processors import BreakSpeechProcessor, OpenAIReviewer
+    from audio_gen.processors import BreakSpeechProcessor
 
 Clients:
     from audio_gen.clients import TTSClientFactory, BaseTTSClient

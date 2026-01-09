@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "audio-gen"
 version = "0.1.0"
-description = "A Python library for generating and validating voiceovers with multiple TTS providers"
+description = "A Python library for generating voiceovers with multiple TTS providers"
 readme = "README.md"
 requires-python = ">=3.9"
 authors = [
@@ -78,5 +78,30 @@ line-length = 88
 target-version = "py39"
 
 [tool.ruff.lint]
-select = ["F", "B", "I", "C4", "UP", "N", "PL", "RUF", "SIM", "TCH", "TID", "T20"]
-ignore = ["PLR0915", "B017", "PLR2004"]
+# Select rule sets to enable:
+# F: Pyflakes - detects logical errors, unused imports, undefined names
+# B: flake8-bugbear - finds common bugs and design problems
+# I: isort - checks import sorting and organization
+# C4: flake8-comprehensions - suggests better comprehensions
+# UP: pyupgrade - suggests modern Python syntax upgrades
+# N: pep8-naming - checks naming conventions (PEP 8)
+# PL: Pylint - additional linting rules
+# RUF: Ruff-specific rules - additional ruff checks
+# SIM: flake8-simplify - suggests code simplifications
+# TCH: flake8-type-checking - checks type-checking imports
+# TID: flake8-tidy-imports - checks import organization
+# T20: pyupgrade (time-based) - time-related syntax upgrades
+select = [
+    "F",   # Pyflakes
+    "B",   # flake8-bugbear
+    "I",   # isort
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+    "N",   # pep8-naming
+    "PL",  # Pylint
+    "RUF", # Ruff-specific
+    "SIM", # flake8-simplify
+    "TCH", # flake8-type-checking
+    "TID", # flake8-tidy-imports
+    "T20", # pyupgrade (time-based)
+]

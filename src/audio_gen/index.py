@@ -8,7 +8,6 @@ from dataclasses import dataclass
 from dotenv import load_dotenv
 
 from audio_gen.clients.factory import TTSClientFactory
-from audio_gen.llm import OpenAIReviewer
 from audio_gen.utils.break_speech_processor import BreakSpeechProcessor
 from audio_gen.utils.logger_config import get_module_logger
 
@@ -56,7 +55,6 @@ class AudioConfig:
     file_name: str
     tts_provider: str
     voice_id: str | None = None
-    disable_qc: bool = False
 
 
 def check_dependencies() -> dict[str, bool]:
@@ -171,17 +169,15 @@ def _generate_tts_audio(config: AudioConfig, logger: logging.Logger) -> str | No
         return None
 
 
-# ruff: noqa: PLR0913
 def run_pipeline(
     text: str,
     output_dir: str,
     file_name: str,
     tts_provider: str,
     voice_id: str | None = None,
-    disable_qc: bool = False,
 ) -> None:
     """
-    Run the full audio generation pipeline, including TTS and review.
+    Run the full audio generation pipeline, including TTS.
 
     Args:
         text: The text to convert to speech (may contain <break> tags for custom providers)
@@ -191,7 +187,6 @@ def run_pipeline(
             - Standard: 'elevenlabs', 'openai', 'gemini'
             - Custom: 'custom_tts_transcription' (e.g. 'custom_gemini_openai')
         voice_id: Voice ID to use for selected provider (optional)
-        disable_qc: If True, skips the OpenAI QC review step (default: False)
     """
     # Create configuration
     config = AudioConfig(
@@ -200,7 +195,6 @@ def run_pipeline(
         file_name=file_name,
         tts_provider=tts_provider,
         voice_id=voice_id,
-        disable_qc=disable_qc,
     )
 
     # Setup a shared logger to prevent duplicate logging
@@ -245,18 +239,8 @@ def run_pipeline(
             verify_audio_file(tts_result, logger)
         except Exception as e:
             logger.error(f"Generated file verification failed: {e}")
-
-        # Initialize reviewer with same logger to avoid duplicate logging
-        if not config.disable_qc:
-            try:
-                reviewer = OpenAIReviewer(logger=logger)
-                reviewer.process_voiceover_timestamps(
-                    config.output_dir, config.file_name
-                )
-            except Exception as e:
-                logger.error(f"Error in timestamp processing: {e}")
     else:
-        logger.error("Audio generation failed, skipping timestamp processing")
+        logger.error("Audio generation failed")
 
 
 def verify_audio_file(file_path: str, logger: logging.Logger) -> None:
@@ -314,16 +298,10 @@ if __name__ == "__main__":
         type=str,
         help="Voice ID for ElevenLabs or voice name for Gemini",
     )
-    parser.add_argument(
-        "--disable_qc",
-        action="store_true",
-        help="If set, skips the OpenAI QC review step",
-    )
     args = parser.parse_args()
 
     tts_provider = args.tts_provider
     output_dir = args.output_dir
     text = args.text
     voice_id = args.voice_id
-    disable_qc = args.disable_qc
-    run_pipeline(text, output_dir, "voiceover", tts_provider, voice_id, disable_qc)
+    run_pipeline(text, output_dir, "voiceover", tts_provider, voice_id)
