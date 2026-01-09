@@ -123,3 +123,13 @@ class ConflictResolutionResponse(BaseModel):
         ..., description="Whether the word belongs BEFORE or AFTER the break"
     )
     reason: str = Field(..., description="Brief explanation for the decision")
+
+
+__all__ = [
+    "BreakMapping",
+    "ConflictDecision",
+    "ConflictResolutionResponse",
+    "LLMBreakMapping",
+    "TranscriptionResult",
+    "WordTimestamp",
+]

@@ -5,8 +5,26 @@ build-backend = "hatchling.build"
 [project]
 name = "audio-gen"
 version = "0.1.0"
-description = "A Python component for generating and validating voiceovers for educational content"
-requires-python = ">=3.13"
+description = "A Python library for generating and validating voiceovers with multiple TTS providers"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+    {name = "Your Name", email = "your.email@example.com"},
+]
+license = {text = "MIT"}
+keywords = ["tts", "text-to-speech", "audio", "voiceover", "elevenlabs", "openai", "gemini"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
 dependencies = [
     "openai>=1.0.0",
     "python-dotenv>=1.0.0",
@@ -39,7 +57,7 @@ packages = ["src/audio_gen"]
 include = ["src/.*/py.typed"]
 
 [tool.mypy]
-python_version = "3.13"
+python_version = "3.9"
 strict = true
 warn_return_any = true
 warn_unused_configs = true
@@ -53,11 +71,11 @@ disable_error_code = ["import-untyped", "import-not-found"]
 
 [tool.black]
 line-length = 88
-target-version = ['py313']
+target-version = ['py39']
 
 [tool.ruff]
 line-length = 88
-target-version = "py313"
+target-version = "py39"
 
 [tool.ruff.lint]
 select = ["F", "B", "I", "C4", "UP", "N", "PL", "RUF", "SIM", "TCH", "TID", "T20"]
