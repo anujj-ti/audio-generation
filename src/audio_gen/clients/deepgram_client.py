@@ -9,7 +9,7 @@ import logging
 import os
 from typing import Any, Optional
 
-from deepgram import DeepgramClient as DeepgramSDKClient
+from deepgram import DeepgramClient as DeepgramSDKClient  # type: ignore[import-untyped]
 
 from audio_gen.clients.base import BaseTTSClient
 from audio_gen.models import TranscriptionResult, WordTimestamp
